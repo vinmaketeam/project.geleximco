@@ -1,0 +1,32 @@
+meta {
+  name: Finish Google sign-in
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/complete
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Origin: {{origin}}
+}
+
+settings {
+  followRedirects: false
+  timeout: 15000
+}
+
+tests {
+  test("Check pairing status", function () {
+    expect(res.getStatus()).to.be.oneOf([200, 202]);
+    expect(res.getBody().connected).to.equal(res.getStatus() === 200);
+  });
+}
+
+docs {
+  200 means Bruno saved its own session cookie. 202 means complete browser sign-in and resend this request. For 401, enable cookies and restart request 02.
+}

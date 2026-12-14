@@ -1,0 +1,33 @@
+meta {
+  name: Event summary
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/summary
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  followRedirects: false
+  timeout: 15000
+}
+
+tests {
+  test("Event summary", function () {
+    expect(res.getStatus(), "Complete requests 02 and 03 first").to.equal(200);
+    const body = res.getBody();
+    expect(body.byStatus).to.be.an("array");
+    expect(body.byStatus.reduce((sum, item) => sum + item.count, 0)).to.equal(body.total);
+  });
+}
+
+docs {
+  Counts named event rows by status.
+}

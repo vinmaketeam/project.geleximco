@@ -1,0 +1,40 @@
+meta {
+  name: Social post tab
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/tabs/social-post?page=1&pageSize=10
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  pageSize: 10
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  followRedirects: false
+  timeout: 15000
+}
+
+tests {
+  test("Social post tab", function () {
+    expect(res.getStatus(), "Complete requests 02 and 03 first").to.equal(200);
+    const body = res.getBody();
+    expect(body.slug).to.equal("social-post");
+    expect(body.items).to.be.an("array");
+    expect(body.items.length).to.be.at.most(body.pageSize);
+    expect(body.totalPages).to.equal(Math.ceil(body.total / body.pageSize));
+  });
+}
+
+docs {
+  Read live tab data. Remove both pagination parameters to retrieve the complete tab.
+}

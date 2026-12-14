@@ -1,0 +1,32 @@
+meta {
+  name: List workbook tabs
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/tabs
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  followRedirects: false
+  timeout: 15000
+}
+
+tests {
+  test("List workbook tabs", function () {
+    expect(res.getStatus(), "Complete requests 02 and 03 first").to.equal(200);
+    const body = res.getBody();
+    expect(body).to.be.an("array").with.lengthOf(6);
+  });
+}
+
+docs {
+  List the supported tabs for this workbook.
+}

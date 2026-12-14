@@ -1,0 +1,35 @@
+meta {
+  name: Start Google sign-in
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/connect
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Origin: {{origin}}
+  X-Sheets-Client: bruno
+}
+
+settings {
+  followRedirects: false
+  timeout: 15000
+}
+
+tests {
+  test("Start Bruno pairing", function () {
+    expect(res.getStatus()).to.equal(200);
+    const body = res.getBody();
+    expect(body.authorizationUrl).to.equal(bru.getEnvVar("origin") + "/api/sheets/connect");
+    expect(body.pairingCode).to.match(/^[A-F0-9]{12}$/);
+  });
+}
+
+docs {
+  Open the returned authorizationUrl in your own browser, enter the pairingCode and approve Google access. Send 03 Finish Google sign-in within five minutes. Keep Bruno cookies enabled.
+}

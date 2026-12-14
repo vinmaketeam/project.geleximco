@@ -1,0 +1,31 @@
+meta {
+  name: Disconnect
+  type: http
+  seq: 15
+}
+
+post {
+  url: {{baseUrl}}/disconnect
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+  Origin: {{origin}}
+}
+
+settings {
+  followRedirects: false
+  timeout: 15000
+}
+
+tests {
+  test("Disconnect", function () {
+    expect(res.getStatus()).to.equal(204);
+  });
+}
+
+docs {
+  Ends this Bruno session and cancels a pending pairing.
+}

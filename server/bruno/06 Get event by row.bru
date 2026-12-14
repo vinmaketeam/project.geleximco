@@ -1,0 +1,33 @@
+meta {
+  name: Get event by row
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/events/{{row}}
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  followRedirects: false
+  timeout: 15000
+}
+
+tests {
+  test("Get event by row", function () {
+    expect(res.getStatus(), "Complete requests 02 and 03 first").to.equal(200);
+    const body = res.getBody();
+    expect(body.row).to.equal(Number(bru.getEnvVar("row")));
+    expect(body.name).to.be.a("string");
+  });
+}
+
+docs {
+  Set row to a current result from List events. Row numbers may change when the sheet is sorted. Empty rows return 404.
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Reject invalid callback
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/callback?state=invalid&code=invalid
+  body: none
+  auth: none
+}
+
+params:query {
+  state: invalid
+  code: invalid
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  followRedirects: false
+  timeout: 15000
+}
+
+tests {
+  test("Reject invalid callback", function () {
+    expect(res.getStatus()).to.equal(303);
+    expect(res.getHeader("location")).to.match(/#sheets-error$/);
+  });
+}
+
+docs {
+  Negative test using dummy parameters. Real callbacks belong to the browser that began consent.
+}

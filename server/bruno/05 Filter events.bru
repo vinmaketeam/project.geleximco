@@ -1,0 +1,39 @@
+meta {
+  name: Filter events
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/events?status={{status}}
+  body: none
+  auth: none
+}
+
+params:query {
+  status: {{status}}
+  ~q:
+  ~owner:
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  followRedirects: false
+  timeout: 15000
+}
+
+tests {
+  test("Filter events", function () {
+    expect(res.getStatus(), "Complete requests 02 and 03 first").to.equal(200);
+    const body = res.getBody();
+    expect(body).to.be.an("array");
+    body.forEach(item => expect(item.status.toLowerCase()).to.equal(bru.getEnvVar("status").toLowerCase()));
+  });
+}
+
+docs {
+  Optional q searches names, units, categories, venues and owners. Owner and status match exactly, ignoring case.
+}

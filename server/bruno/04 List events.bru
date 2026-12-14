@@ -1,0 +1,39 @@
+meta {
+  name: List events
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/events?page=1&pageSize=10
+  body: none
+  auth: none
+}
+
+params:query {
+  page: 1
+  pageSize: 10
+}
+
+headers {
+  Accept: application/json
+}
+
+settings {
+  followRedirects: false
+  timeout: 15000
+}
+
+tests {
+  test("List events", function () {
+    expect(res.getStatus(), "Complete requests 02 and 03 first").to.equal(200);
+    const body = res.getBody();
+    expect(body.items).to.be.an("array");
+    expect(body.items.length).to.be.at.most(body.pageSize);
+    expect(body.totalPages).to.equal(Math.ceil(body.total / body.pageSize));
+  });
+}
+
+docs {
+  Change page and pageSize in Params. Page numbers start at 1 and pageSize is limited to 100. Requires the short-lived local session for live data.
+}
