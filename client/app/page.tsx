@@ -6,7 +6,7 @@ import {
   type Language,
 } from "./language";
 import { useState, useEffect, useRef, type ReactNode } from "react";
-import { loadWorkbook, onDay } from "./workbook";
+import { loadWorkbook, onDay, requireConnection } from "./workbook";
 import { Volume, Breakdown, MonthGrid } from "./visuals";
 import { SheetsView } from "./sheets-view";
 import {
@@ -263,11 +263,7 @@ export default function Home() {
     const recheck = async () => {
       if (controller.signal.aborted) return;
       try {
-        const res = await fetch("/api/sheets/status", {
-          signal: controller.signal,
-          cache: "no-store",
-        });
-        if (!res.ok || !(await res.json()).connected) throw Error();
+        await requireConnection(controller.signal);
       } catch {
         if (!controller.signal.aborted) {
           setItems([]);

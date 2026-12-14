@@ -6,6 +6,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule, {
     instrument: ObserveInstrument,
   });
-  await app.listen(Number(process.env.PORT ?? 3001), '127.0.0.1');
+  const host = process.env.RAILWAY_SERVICE_ID ? '::' : '127.0.0.1';
+  await app.listen(Number(process.env.PORT ?? 3001), host);
 }
 await bootstrap();

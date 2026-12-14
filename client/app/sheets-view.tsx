@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from "react";
+import { requireConnection } from "./workbook";
 import {
   FileSpreadsheet,
   Table2,
@@ -73,6 +74,7 @@ export function SheetsView({ lang }: { lang: Language }) {
         return;
       }
       try {
+        if (!catalogRef.current.length) await requireConnection(signal);
         const catalog = catalogRef.current.length
           ? catalogRef.current
           : await read<Tab[]>("tabs");

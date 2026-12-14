@@ -106,7 +106,16 @@ export function onDay(item: Item, date: string) {
     date <= (item.source?.until || item.date)
   );
 }
+export async function requireConnection(signal: AbortSignal) {
+  const response = await fetch("/api/sheets/status", { signal, cache: "no-store" });
+  if (!response.ok) throw response.status;
+  const status = await response.json();
+  if (!status.configured) throw 503;
+  if (!status.connected) throw 401;
+}
+
 export async function loadWorkbook(signal: AbortSignal) {
+  await requireConnection(signal);
   async function load(slug: string): Promise<Tab> {
     const response = await fetch("/api/sheets/tabs/" + slug, {
       signal,
